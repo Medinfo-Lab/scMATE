@@ -63,8 +63,16 @@ ui <- shinydashboardPlus::dashboardPage(
           padding-bottom: 10px;
           color: #2c3e50;
         }
-        .module-header h2 { font-size: 24px; font-weight: 600; margin: 0; }
-        .module-header p { color: #7f8c8d; font-size: 14px; margin-top: 5px; }
+        .module-header h2 {
+          font-size: 24px;
+          font-weight: 600;
+          margin: 0;
+        }
+        .module-header p {
+          color: #7f8c8d;
+          font-size: 14px;
+          margin-top: 5px;
+        }
         /* 4. Box 容器样式优化 (科研风) */
         .box {
           border-top: 3px solid #d2d6de;
@@ -79,12 +87,60 @@ ui <- shinydashboardPlus::dashboardPage(
           background-color: #fff;
           border-bottom: 1px solid #f4f4f4;
         }
-        .box-title { font-size: 16px; font-weight: 600; color: #2c3e50; }
-        .guide-box { background-color: #e8f0f8 !important; border: 1px solid #b8c7ce; color: #2c3e50; }
+        .box-title {
+          font-size: 16px;
+          font-weight: 600;
+          color: #2c3e50;
+        }
+        .guide-box {
+          background-color: #e8f0f8 !important;
+          border: 1px solid #b8c7ce;
+          color: #2c3e50;
+        }
         /* 5. 按钮与控件样式 */
-        .btn-custom-primary { background-color: #3c8dbc; border-color: #367fa9; color: white; }
-        .btn-custom-primary:hover { background-color: #367fa9; color: white; }
-        .control-panel { background-color: #fff; padding: 15px; border-radius: 5px; border: 1px solid #d2d6de; }
+        .btn-custom-primary {
+          background-color: #3c8dbc;
+          border-color: #367fa9;
+          color: white;
+        }
+        .btn-custom-primary:hover {
+          background-color: #367fa9;
+          color: white;
+        }
+        /* 左侧 Data Import 底部按钮组：随容器宽度自适应 */
+        .rna-action-row {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+          width: 100%;
+        }
+        .rna-action-row + .rna-action-row {
+          margin-top: 10px;
+        }
+        .rna-action-row > .btn {
+          flex: 1 1 160px;
+          min-width: 0;
+          white-space: normal;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 6px;
+          padding: 8px 10px;
+          font-size: 14px;
+          line-height: 1.35;
+        }
+        .rna-action-row > .btn > i {
+          flex: 0 0 auto;
+        }
+        #runButton2 {
+          flex-grow: 2;
+        }
+        .control-panel {
+          background-color: #fff;
+          padding: 15px;
+          border-radius: 5px;
+          border: 1px solid #d2d6de;
+        }
         .dataTables_wrapper { font-size: 13px; }
         .step-badge {
           background-color: #3c8dbc; color: white; padding: 2px 8px;
@@ -125,16 +181,33 @@ ui <- shinydashboardPlus::dashboardPage(
           position: absolute; font-size: 300px; color: rgba(255,255,255,0.03);
           top: -50px; right: -50px; transform: rotate(15deg);
         }
-        .home-hero h1 { font-weight: 800; font-size: 46px; margin-top: 0; letter-spacing: 1px; }
-        .home-hero p { font-size: 18px; font-weight: 300; line-height: 1.7; max-width: 850px; color: #cbd5e1; margin-bottom: 25px;}
-        .badge-version { background: #3b82f6; color: white; padding: 4px 10px; border-radius: 20px; font-size: 14px; font-weight: bold; vertical-align: middle; margin-left: 15px; }
+        .home-hero h1 {
+          font-weight: 800;
+          font-size: 46px;
+          margin-top: 0;
+          letter-spacing: 1px;
+        }
+        .home-hero p {
+          font-size: 18px; font-weight: 300;
+          line-height: 1.7; max-width: 850px;
+          color: #cbd5e1; margin-bottom: 25px;
+        }
+        .badge-version {
+          background: #3b82f6; color: white;
+          padding: 4px 10px; border-radius: 20px;
+          font-size: 14px; font-weight: bold;
+          vertical-align: middle; margin-left: 15px;
+        }
         /* 现代悬浮卡片 (详细导航) */
         .module-card {
           background: #ffffff; border-radius: 12px; padding: 30px 25px;
           box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 5px solid transparent;
           transition: all 0.3s ease; height: 100%; position: relative;
         }
-        .module-card:hover { transform: translateY(-8px); box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+        .module-card:hover {
+          transform: translateY(-8px);
+          box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
         .card-rna { border-top-color: #3b82f6; }
         .card-epi { border-top-color: #8b5cf6; }
         .card-int { border-top-color: #10b981; }
@@ -146,36 +219,86 @@ ui <- shinydashboardPlus::dashboardPage(
         .card-rna .icon-wrapper { background: #eff6ff; color: #3b82f6; }
         .card-epi .icon-wrapper { background: #f5f3ff; color: #8b5cf6; }
         .card-int .icon-wrapper { background: #ecfdf5; color: #10b981; }
-        .module-card h3 { font-size: 24px; font-weight: 700; color: #1e293b; margin-top: 0; margin-bottom: 15px;}
-        .module-card ul { padding-left: 20px; color: #475569; font-size: 15px; line-height: 1.8; margin-bottom: 20px;}
+        .module-card h3 {
+          font-size: 24px; font-weight: 700;
+          color: #1e293b; margin-top: 0; margin-bottom: 15px;
+        }
+        .module-card ul {
+          padding-left: 20px; color: #475569;
+          font-size: 15px; line-height: 1.8; margin-bottom: 20px;
+        }
         .module-card ul li { margin-bottom: 8px; }
         /* Workflow 流程图 */
-        .workflow-container { display: flex; justify-content: space-between; align-items: flex-start; margin: 40px 0; position: relative; }
-        .workflow-step { flex: 1; text-align: center; position: relative; z-index: 2; padding: 0 15px;}
+        .workflow-container {
+          display: flex; justify-content: space-between;
+          align-items: flex-start; margin: 40px 0; position: relative;
+        }
+        .workflow-step {
+          flex: 1; text-align: center;
+          position: relative; z-index: 2; padding: 0 15px;
+        }
         .workflow-step .step-icon {
           width: 70px; height: 70px; background: #fff; border: 3px solid #e2e8f0;
           border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
           font-size: 28px; color: #475569; margin-bottom: 15px; transition: all 0.3s ease;
         }
-        .workflow-step:hover .step-icon { border-color: #3b82f6; color: #3b82f6; transform: scale(1.1); }
-        .workflow-step h4 { font-weight: 700; color: #1e293b; font-size: 17px; margin-bottom: 10px;}
-        .workflow-step p { font-size: 14px; color: #64748b; line-height: 1.5;}
-        .workflow-line { position: absolute; top: 35px; left: 12%; right: 12%; height: 3px; background: #e2e8f0; z-index: 1; }
+        .workflow-step:hover .step-icon {
+          border-color: #3b82f6; color: #3b82f6; transform: scale(1.1);
+        }
+        .workflow-step h4 {
+          font-weight: 700; color: #1e293b; font-size: 17px; margin-bottom: 10px;
+        }
+        .workflow-step p {
+          font-size: 14px; color: #64748b; line-height: 1.5;
+        }
+        .workflow-line {
+          position: absolute; top: 35px; left: 12%; right: 12%;
+          height: 3px; background: #e2e8f0; z-index: 1;
+        }
         /* 数据格式与新闻面板 */
-        .info-panel { background: #f8fafc; border-radius: 10px; padding: 25px; border: 1px solid #e2e8f0; height: 100%;}
-        .info-panel h4 { font-weight: 700; color: #0f172a; margin-top: 0; margin-bottom: 20px; border-bottom: 2px solid #cbd5e1; padding-bottom: 10px; display: inline-block;}
-        .data-format-list { list-style: none; padding: 0; margin: 0; }
-        .data-format-list li { padding: 12px 0; border-bottom: 1px dashed #cbd5e1; font-size: 15px; color: #334155; display: flex; align-items: flex-start; }
+        .info-panel {
+          background: #f8fafc; border-radius: 10px;
+          padding: 25px; border: 1px solid #e2e8f0; height: 100%;
+        }
+        .info-panel h4 {
+          font-weight: 700; color: #0f172a; margin-top: 0;
+          margin-bottom: 20px; border-bottom: 2px solid #cbd5e1;
+          padding-bottom: 10px; display: inline-block;
+        }
+        .data-format-list {
+          list-style: none; padding: 0; margin: 0;
+        }
+        .data-format-list li {
+          padding: 12px 0; border-bottom: 1px dashed #cbd5e1;
+          font-size: 15px; color: #334155; display: flex; align-items: flex-start;
+        }
         .data-format-list li:last-child { border-bottom: none; }
-        .data-format-list i { color: #3b82f6; margin-right: 12px; margin-top: 3px; font-size: 18px; }
+        .data-format-list i {
+          color: #3b82f6; margin-right: 12px; margin-top: 3px; font-size: 18px;
+        }
         /* 引用框 */
-        .citation-box { background: #1e293b; color: #f8fafc; padding: 20px; border-radius: 8px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.6; position: relative; margin-top: 15px; }
-        .citation-box i { position: absolute; top: 20px; right: 20px; color: #64748b; font-size: 20px; }
+        .citation-box {
+          background: #1e293b; color: #f8fafc; padding: 20px;
+          border-radius: 8px; font-family: 'Courier New', Courier, monospace;
+          font-size: 14px; line-height: 1.6; position: relative; margin-top: 15px;
+        }
+        .citation-box i {
+          position: absolute; top: 20px; right: 20px;
+          color: #64748b; font-size: 20px;
+        }
         /* 时间线更新日志 */
-        .timeline { border-left: 3px solid #3b82f6; padding-left: 20px; margin-left: 10px; }
+        .timeline {
+          border-left: 3px solid #3b82f6; padding-left: 20px; margin-left: 10px;
+        }
         .timeline-item { margin-bottom: 20px; position: relative; }
-        .timeline-item::before { content: ''; position: absolute; left: -27px; top: 5px; width: 12px; height: 12px; background: #fff; border: 3px solid #3b82f6; border-radius: 50%; }
-        .timeline-date { font-size: 12px; font-weight: bold; color: #8b5cf6; margin-bottom: 5px; }
+        .timeline-item::before {
+          content: ''; position: absolute; left: -27px; top: 5px;
+          width: 12px; height: 12px; background: #fff;
+          border: 3px solid #3b82f6; border-radius: 50%;
+        }
+        .timeline-date {
+          font-size: 12px; font-weight: bold; color: #8b5cf6; margin-bottom: 5px;
+        }
         .timeline-content { font-size: 14px; color: #475569; line-height: 1.5; }
         /* ==================== 融合版 Hero 样式 (白底左右分栏) ==================== */
         .hero-combined {
@@ -195,10 +318,21 @@ ui <- shinydashboardPlus::dashboardPage(
           padding-right: 50px;
           z-index: 2;
         }
-        .hero-combined-left h1 { font-weight: 800; font-size: 44px; margin-top: 0; color: #0f172a; }
-        .badge-version { background: #3b82f6; color: white; padding: 4px 12px; border-radius: 20px; font-size: 14px; font-weight: bold; vertical-align: middle; margin-left: 15px; }
-        .hero-combined-left h3 { font-weight: 600; color: #3b82f6; margin-bottom: 20px; font-size: 20px; }
-        .hero-combined-left p { font-size: 17px; font-weight: 400; line-height: 1.7; color: #475569; margin-bottom: 15px;}
+        .hero-combined-left h1 {
+          font-weight: 800; font-size: 44px; margin-top: 0; color: #0f172a;
+        }
+        .badge-version {
+          background: #3b82f6; color: white; padding: 4px 12px;
+          border-radius: 20px; font-size: 14px; font-weight: bold;
+          vertical-align: middle; margin-left: 15px;
+        }
+        .hero-combined-left h3 {
+          font-weight: 600; color: #3b82f6; margin-bottom: 20px; font-size: 20px;
+        }
+        .hero-combined-left p {
+          font-size: 17px; font-weight: 400; line-height: 1.7;
+          color: #475569; margin-bottom: 15px;
+        }
         .hero-combined-left b { color: #1e293b; }
         /* 右侧多组学 3D 艺术图 */
         .hero-combined-right {
@@ -209,16 +343,32 @@ ui <- shinydashboardPlus::dashboardPage(
           z-index: 2;
         }
         .layer {
-          position: absolute; width: 280px; height: 110px; border-radius: 16px; backdrop-filter: blur(5px);
-          display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: bold; color: white;
-          box-shadow: 0 15px 30px rgba(0,0,0,0.15); transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+          position: absolute; width: 280px; height: 110px;
+          border-radius: 16px; backdrop-filter: blur(5px);
+          display: flex; align-items: center; justify-content: center;
+          font-size: 22px; font-weight: bold; color: white;
+          box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+          transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
-        .layer-1 { background: rgba(59, 130, 246, 0.9); transform: translateY(-50px) rotateX(60deg) rotateZ(-30deg); z-index: 3; }
-        .layer-2 { background: rgba(139, 92, 246, 0.9); transform: translateY(0px) rotateX(60deg) rotateZ(-30deg); z-index: 2; }
-        .layer-3 { background: rgba(16, 185, 129, 0.9); transform: translateY(50px) rotateX(60deg) rotateZ(-30deg); z-index: 1; }
+        .layer-1 {
+          background: rgba(59, 130, 246, 0.9);
+          transform: translateY(-50px) rotateX(60deg) rotateZ(-30deg); z-index: 3;
+        }
+        .layer-2 {
+          background: rgba(139, 92, 246, 0.9);
+          transform: translateY(0px) rotateX(60deg) rotateZ(-30deg); z-index: 2;
+        }
+        .layer-3 {
+          background: rgba(16, 185, 129, 0.9);
+          transform: translateY(50px) rotateX(60deg) rotateZ(-30deg); z-index: 1;
+        }
         /* 鼠标悬浮拉开动画 */
-        .hero-combined-right:hover .layer-1 { transform: translateY(-80px) rotateX(60deg) rotateZ(-30deg); }
-        .hero-combined-right:hover .layer-3 { transform: translateY(80px) rotateX(60deg) rotateZ(-30deg); }
+        .hero-combined-right:hover .layer-1 {
+          transform: translateY(-80px) rotateX(60deg) rotateZ(-30deg);
+        }
+        .hero-combined-right:hover .layer-3 {
+          transform: translateY(80px) rotateX(60deg) rotateZ(-30deg);
+        }
       "))
     ),
     # Tab 内容区
@@ -500,17 +650,27 @@ ui <- shinydashboardPlus::dashboardPage(
                        uiOutput("rna_col_mapping_ui"),    # 专门选列,
                        hr(style = "border-top: 1px solid #d2d6de;"),
                        # actionButton("runButton2", " Build RDS Object", icon = icon("cogs"), class = "btn-info btn-lg", style = "width: 100%; font-weight: bold; border-radius: 5px;")
-                       div(style = "display: flex; gap: 10px; width: 100%;",
-                           actionButton("runButton2", " Build Object", icon = icon("cogs"), class = "btn-info btn-lg",
-                                        style = "flex: 2; font-weight: bold; border-radius: 5px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);"),
-                           actionButton("reset_rna_all", " Reset & Clear", icon = icon("trash-alt"), class = "btn-warning btn-lg",
-                                        style = "flex: 1; font-weight: bold; border-radius: 5px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);")
+                       div(class = "rna-action-row",
+                           # style = "display: flex; gap: 10px; width: 100%;",
+                           actionButton("runButton2", " Build Object", icon = icon("cogs"),
+                                        class = "btn-info btn-lg",
+                                        style = "font-weight: bold; border-radius: 5px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);"),
+                           # style = "flex: 2; font-weight: bold; border-radius: 5px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);"),
+                           actionButton("reset_rna_all", " Reset & Clear", icon = icon("trash-alt"),
+                                        class = "btn-warning btn-lg",
+                                        style = "font-weight: bold; border-radius: 5px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);")
+                           # style = "flex: 1; font-weight: bold; border-radius: 5px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);")
                        ),
-                       div(style = "display: flex; gap: 10px; width: 100%; margin-top: 10px;",
-                           actionButton("use_example_rna", " Use Example", icon = icon("lightbulb"), class = "btn-success",
-                                        style = "flex: 1; font-weight: bold; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);"),
-                           downloadButton("dl_example_rna", " Download Example", class = "btn-default",
-                                          style = "flex: 1; font-weight: bold; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); color: #333;")
+                       div(class = "rna-action-row",
+                           # style = "display: flex; gap: 10px; width: 100%; margin-top: 10px;",
+                           actionButton("use_example_rna", " Use Example", icon = icon("lightbulb"),
+                                        class = "btn-success",
+                                        style = "font-weight: bold; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);"),
+                           # style = "flex: 1; font-weight: bold; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);"),
+                           downloadButton("dl_example_rna", " Download Example",
+                                          class = "btn-default",
+                                          style = "font-weight: bold; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); color: #333;")
+                           # style = "flex: 1; font-weight: bold; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); color: #333;")
                            # tags$a(
                            #   href = "Integration_example_data.zip", # 直接指向 www 下的文件名
                            #   "Download Example",
@@ -821,11 +981,13 @@ ui <- shinydashboardPlus::dashboardPage(
                                    # max = min(16, max(1, parallel::detectCores() - 2)), # 自动检测服务器最大核数
                                    value = min(4, max(1, parallel::detectCores() - 2)), # 默认给4核
                                    step = 1),
-                       div(style = "display: flex; gap: 10px; width: 100%;",
+                       div(class = "rna-action-row",
+                           # style = "display: flex; gap: 10px; width: 100%;",
                            # 原有的 Run 按钮
                            actionButton("btn_aggregate", " Run Aggregation",
                                         icon = icon("layer-group"), class = "btn-info",
-                                        style = "flex: 2; font-weight: bold; border-radius: 5px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);"),
+                                        style = "font-weight: bold; border-radius: 5px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);"),
+                           # style = "flex: 2; font-weight: bold; border-radius: 5px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);"),
                            # 【新增】：Stop 按钮，默认隐藏 (display: none)
                            # actionButton("btn_stop_aggregate", " Stop & Reset",
                            #              icon = icon("stop-circle"), class = "btn-danger",
@@ -833,13 +995,17 @@ ui <- shinydashboardPlus::dashboardPage(
                            # 原有的 Reset 按钮
                            actionButton("btn_reset_epi_assembly", " Reset & Clear",
                                         icon = icon("trash-alt"), class = "btn-warning",
-                                        style = "flex: 1; font-weight: bold; border-radius: 5px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);")
+                                        style = "font-weight: bold; border-radius: 5px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);")
+                           # style = "flex: 1; font-weight: bold; border-radius: 5px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);")
                        ),
-                       div(style = "display: flex; gap: 10px; width: 100%; margin-top: 15px; margin-bottom: 15px;",
+                       div(class = "rna-action-row",
+                           # style = "display: flex; gap: 10px; width: 100%; margin-top: 15px; margin-bottom: 15px;",
                            actionButton("btn_use_example_epi", " Use Example", icon = icon("lightbulb"), class = "btn-success",
-                                        style = "flex: 1; font-weight: bold; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);"),
+                                        style = "font-weight: bold; border-radius: 5px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);"),
+                           # style = "flex: 1; font-weight: bold; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);"),
                            downloadButton("btn_dl_example_epi", " Download Example",
-                                          style = "flex: 1; font-weight: bold; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center;")
+                                          style = "font-weight: bold; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); color: #333;")
+                           # style = "flex: 1; font-weight: bold; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center;")
                            # tags$a(
                            #   href = "Integration_example_data.zip", # 直接指向 www 下的文件名
                            #   "Download Example",
@@ -893,15 +1059,18 @@ ui <- shinydashboardPlus::dashboardPage(
                        uiOutput("dr_sheet_ui"),
                        uiOutput("dr_column_selectors"),
                        hr(),
-                       div(style = "display: flex; gap: 10px; width: 100%; margin-bottom: 10px;",
+                       div(class = "rna-action-row",
+                           # style = "display: flex; gap: 10px; width: 100%; margin-bottom: 10px;",
                            # 左侧运行按钮 (flex: 1 保证两者各占 50% 宽度)
                            actionButton("dr_btn_run_ridge", " Generate Landscape", icon = icon("mountain"),
                                         class = "btn-info",
-                                        style = "flex: 1; font-weight: bold; border-radius: 5px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);"),
+                                        style = "font-weight: bold; border-radius: 5px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);"),
+                           # style = "flex: 1; font-weight: bold; border-radius: 5px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);"),
                            # 右侧重置按钮
                            actionButton("dr_btn_reset", " Reset", icon = icon("sync"),
                                         class = "btn-warning",
-                                        style = "flex: 1; font-weight:bold; padding: 6px 2px; white-space: normal;")
+                                        style = "font-weight: bold; border-radius: 5px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);")
+                           # style = "flex: 1; font-weight:bold; padding: 6px 2px; white-space: normal;")
                        )
                      ),
                      box(
@@ -1829,6 +1998,69 @@ ui <- shinydashboardPlus::dashboardPage(
                        > **💡 Workflow Tip:** Run modules in order — Transcriptome and Epigenome first, then Integration, and finally Enrichment Analysis on the driver genes identified by the Joint Z-score.
                        ")
                      )
+                     # # 6. FAQ and Troubleshooting
+                     # tabPanel(
+                     #   title = "6. FAQ and Troubleshooting", icon = icon("question-circle"),
+                     #   br(),
+                     #   markdown("
+                     #   ### Frequently Asked Questions
+                     #
+                     #   #### Q1: Upload fails or the app freezes during upload.
+                     #   **A:** The maximum file size is 500 MB. For large datasets, convert your matrix to a sparse `.rds` (`dgCMatrix`) object before uploading. Also ensure you are using a modern browser (Chrome, Firefox, Edge) and close other memory-intensive tabs.
+                     #
+                     #   #### Q2: ID mismatch error when adding metadata.
+                     #   **A:** The Cell ID column in your metadata must exactly match the column names (cell barcodes) in your count matrix. Check for:
+                     #   - Extra whitespace or suffixes (e.g., `-1` in 10X barcodes).
+                     #   - Case sensitivity differences.
+                     #   - The correct ID column selected in the dropdown.
+                     #   The error message shows the first 3 IDs from both files to help you diagnose.
+                     #
+                     #   #### Q3: No variable features / PCA returns empty results.
+                     #   **A:** This usually means the data is too sparse or all genes were filtered out. Try:
+                     #   - Relaxing the pre-filter thresholds in *Create Object and QC*.
+                     #   - Checking that your matrix contains raw counts (not all-zero or all-constant values).
+                     #   - Reducing the number of PCA dimensions requested.
+                     #
+                     #   #### Q4: Epigenome aggregation is very slow.
+                     #   **A:** Increase the number of **CPU Threads** in the aggregation panel. For very large datasets, pre-aggregate `.cov` files outside scMATE and upload the region-level matrix directly.
+                     #
+                     #   #### Q5: Differential analysis returns no significant regions.
+                     #   **A:** Try:
+                     #   - Relaxing the p-value or q-value thresholds.
+                     #   - Ensuring your `.meth` and `.nonmeth` columns are correctly mapped (not swapped).
+                     #   - Checking that the Case and Control groups have sufficient cell numbers (at least 5-10 cells per group recommended).
+                     #   - Confirming the Target Group Name exactly matches the metadata label.
+                     #
+                     #   #### Q6: Integration module shows NA values for many genes.
+                     #   **A:** This occurs when epigenetic regions do not overlap with gene promoters / bodies in your annotation file. Ensure:
+                     #   - Your `.bed` annotation file uses the same genome assembly (hg38, mm10, etc.) as your data.
+                     #   - The annotation includes promoter regions (e.g., TSS ± 2kb) as well as gene bodies.
+                     #   - Chromosome names match (e.g., `chr1` vs `1`).
+                     #
+                     #   #### Q7: Plots are blank or do not render.
+                     #   **A:** Click the **Run** button again to re-execute the analysis. If the issue persists, check that all previous steps in the module completed successfully. Some plots require data from prior sub-tabs.
+                     #
+                     #   #### Q8: Can I resume an analysis after closing the browser?
+                     #   **A:** No. scMATE runs in-memory per session. Closing the browser or tab ends the session and releases all data. Download your results before closing. For long analyses, keep the tab open.
+                     #
+                     #   #### Q9: What genome assemblies are supported?
+                     #   **A:** scMATE is assembly-agnostic — it works with any genome as long as your annotation `.bed` file and data use consistent chromosome naming. GO/KEGG enrichment supports human and mouse gene symbols by default.
+                     #
+                     #   #### Q10: How do I cite scMATE?
+                     #   **A:** Please refer to the citation information on the Home page. For support, contact the Medinfo-Lab at Hebei University of Engineering.
+                     #
+                     #   ---
+                     #
+                     #   ### Troubleshooting Checklist
+                     #   - [ ] File format matches the requirements (`.csv`, `.txt`, `.h5`, `.rds`, `.cov`, `.bed`).
+                     #   - [ ] File size is under 500 MB.
+                     #   - [ ] Gene IDs / Cell IDs are consistent across all files.
+                     #   - [ ] Chromosome names match between data and annotation files.
+                     #   - [ ] All required previous sub-tab steps have been completed.
+                     #   - [ ] Group names in metadata match the names entered in the analysis panels.
+                     #   - [ ] Browser is Chrome, Firefox, or Edge (latest version).
+                     #   ")
+                     # )
                    )
                  )
           )
@@ -3963,7 +4195,7 @@ server <- function(input, output, session) {
 
 
 
-  # ---- Epigenome Analysis ----
+  # ----Epigenome Analysis ----
   ## ---- Epigenome Translation ----
   library(GenomicRanges)
   library(IRanges)
@@ -5574,7 +5806,7 @@ server <- function(input, output, session) {
   })
 
 
-  ## ATAC Format Converter ----
+  ## ---- ATAC Format Converter ----
   library(zip)
   library(Seurat)
 
